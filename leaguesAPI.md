@@ -1,10 +1,10 @@
 [updateTeamRank](#updateTeamRank)
 
-[init TeamInfo | POST /leaguesApi/teamInit](#init-TeamInfo|-POST-/leaguesApi/teamInit)
+[initTeamInfo](#initTeamInfo)
 
-[init player Info| POST /leaguesApi/player](#init-player-Info|-POST-/leaguesApi/player)
+[initPlayerInfo](#initPlayerInfo)
 
-[updateTeamRank | PUT /leaguesApi/team/Rank](#updateTeamRank-|-PUT-/leaguesApi/team/Rank)
+[updateTeamRank](#updateTeamRank)
 
 ## 외부 API, 크롤링을 통한 데이터 핸들링 파트
 
@@ -13,7 +13,15 @@
 
 ## updateTeamRank
 
- | PUT /leaguesApi/teamRank
+### discription
+특정 기간(매일) 해당 메소드를 호출하여 qwer.gg에서 순위 기록을 크롤링해서 업데이트 해줍니다.
+
+### method
+`PUT`
+
+### url
+`/leaguesApi/teamRank`
+
 ### Res
 ```json
 {
@@ -23,7 +31,16 @@
 }
 ```
 
-## init TeamInfo| POST /leaguesApi/teamInit
+## initTeamInfo
+
+### discription
+팀 이름, 이미지 등의 팀 정보를 생성해줍니다. 
+
+### method
+`POST`
+
+### url
+`/leaguesApi/teamInit`
 
 ### Res
 ```json
@@ -34,7 +51,17 @@
 }
 ```
 
-## init player Info| POST /leaguesApi/player
+## initPlayerInfo
+
+### discription
+플레이어의 이름, 라인, 프로필 이미지 등의 정보를 생성합니다.
+
+### method
+`POST`
+
+### url
+`/leaguesApi/player`
+
 
 ### Res
 ```json
@@ -45,18 +72,16 @@
 }
 ```
 
-## add API Keys| POST /leaguesApi/apiKeys
+## addAPIKeys
 
-### Res
-```json
-{
-    "success": true,
-    "status": 201,
-    "data": "팀 테이블 업데이트를 완료했습니다."
-}
-```
+### discription
+팀과 선수에 타 API를 사용하기 위해 필요한 api key 값을 주입합니다.
 
-## updateTeamRank | PUT /leaguesApi/team/Rank
+### method
+`POST`
+
+### url
+`/leaguesApi/apiKeys`
 
 ### Res
 ```json
