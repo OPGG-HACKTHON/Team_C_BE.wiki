@@ -1,4 +1,4 @@
-[updateTeamRank | PUT /leaguesApi/teamRank](#updateTeamRank-|-PUT-/leaguesApi/teamRank)
+[updateTeamRank](#updateTeamRank)
 
 [init TeamInfo | POST /leaguesApi/teamInit](#init-TeamInfo|-POST-/leaguesApi/teamInit)
 
@@ -11,8 +11,9 @@
 ## Base URL
 `http://3.37.194.249/`
 
-## updateTeamRank | PUT /leaguesApi/teamRank
+## updateTeamRank
 
+ | PUT /leaguesApi/teamRank
 ### Res
 ```json
 {
