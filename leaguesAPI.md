@@ -6,6 +6,8 @@
 
 [updateTeamRank](#updateTeamRank)
 
+[initSchedule](#initSchedule)
+
 ## 외부 API, 크롤링을 통한 데이터 핸들링 파트
 
 ## Base URL
@@ -89,5 +91,25 @@
     "success": true,
     "status": 201,
     "data": "API Key 세팅을 완료했습니다."
+}
+```
+
+## initSchedule
+
+### description
+테이블에 일정을 추가하는 api입니다.
+
+### method
+`POST`
+
+### url
+`/leaguesApi/schedule`
+
+### Res
+```json
+{
+    "success": true,
+    "status": 201,
+    "data": "일정 생성을 완료했습니다."
 }
 ```
