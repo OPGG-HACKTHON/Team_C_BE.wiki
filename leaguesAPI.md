@@ -13,7 +13,7 @@
 
 ## updateTeamRank
 
-### discription
+### description
 특정 기간(매일) 해당 메소드를 호출하여 qwer.gg에서 순위 기록을 크롤링해서 업데이트 해줍니다.
 
 ### method
@@ -33,7 +33,7 @@
 
 ## initTeamInfo
 
-### discription
+### description
 팀 이름, 이미지 등의 팀 정보를 생성해줍니다. 
 
 ### method
@@ -53,7 +53,7 @@
 
 ## initPlayerInfo
 
-### discription
+### description
 플레이어의 이름, 라인, 프로필 이미지 등의 정보를 생성합니다.
 
 ### method
@@ -74,7 +74,7 @@
 
 ## addAPIKeys
 
-### discription
+### description
 팀과 선수에 타 API를 사용하기 위해 필요한 api key 값을 주입합니다.
 
 ### method
