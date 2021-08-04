@@ -1,3 +1,5 @@
+`해당 문서 및 API는 장효택이 작성했으며 궁금하신 부분있으면 언제든 연락주세요!`
+
 [updateTeamRank](#updateTeamRank)
 
 [initTeamInfo](#initTeamInfo)
@@ -10,7 +12,7 @@
 
 [updateSchedule](#updateSchedule)
 ## 외부 API, 크롤링을 통한 데이터 핸들링 파트
-
+### 서버에서 사용할 API들입니다.
 ## Base URL
 `http://3.37.194.249/`
 
