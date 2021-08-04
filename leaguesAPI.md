@@ -8,6 +8,7 @@
 
 [initSchedule](#initSchedule)
 
+[updateSchedule](#updateSchedule)
 ## 외부 API, 크롤링을 통한 데이터 핸들링 파트
 
 ## Base URL
@@ -16,7 +17,7 @@
 ## updateTeamRank
 
 ### description
-특정 기간(매일) 해당 메소드를 호출하여 qwer.gg에서 순위 기록을 크롤링해서 업데이트 해줍니다.
+특정 기간(매일) 해당 메소드를 호출하여 qwer.gg에서 순위 기록을 크롤링해서 업데이트 해줍니다. (cron으로 매일 스케줄링할 api)
 
 ### method
 `PUT`
@@ -111,5 +112,25 @@
     "success": true,
     "status": 201,
     "data": "일정 생성을 완료했습니다."
+}
+```
+
+## updateSchedule
+
+### description
+SportsData API를 통해 경기의 내용을 받아와서 DB에 업데이트 하는 메소드. 이를 통해 경기의 세트 스코어, 경기 진행 상태, 종료 시간을 업데이트함. (cron으로 스케줄링할 api)
+
+### method
+`PUT`
+
+### url
+`/leaguesApi/schedule`
+
+### Res
+```json
+{
+    "success": true,
+    "status": 201,
+    "data": "일정 업데이트를 완료했습니다."
 }
 ```
