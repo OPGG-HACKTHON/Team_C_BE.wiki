@@ -14,7 +14,7 @@
 ## 외부 API, 크롤링을 통한 데이터 핸들링 파트
 ### 서버에서 사용할 API들입니다.
 ## Base URL
-`http://3.37.194.249/`
+`http://3.37.194.249/leaguesApi`
 
 ## updateTeamRank
 
@@ -25,7 +25,7 @@
 `PUT`
 
 ### url
-`/leaguesApi/teamRank`
+`/teamRank`
 
 ### Res
 ```json
@@ -45,7 +45,7 @@
 `POST`
 
 ### url
-`/leaguesApi/teamInit`
+`/teamInit`
 
 ### Res
 ```json
@@ -65,7 +65,7 @@
 `POST`
 
 ### url
-`/leaguesApi/player`
+`/player`
 
 
 ### Res
@@ -86,7 +86,7 @@
 `POST`
 
 ### url
-`/leaguesApi/apiKeys`
+`/apiKeys`
 
 ### Res
 ```json
@@ -106,7 +106,7 @@
 `POST`
 
 ### url
-`/leaguesApi/schedule`
+`/schedule`
 
 ### Res
 ```json
@@ -126,7 +126,7 @@ SportsData API를 통해 경기의 내용을 받아와서 DB에 업데이트 하
 `PUT`
 
 ### url
-`/leaguesApi/schedule`
+`/schedule`
 
 ### Res
 ```json
