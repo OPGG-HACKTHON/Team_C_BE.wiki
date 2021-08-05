@@ -14,6 +14,9 @@
 카카오 로그인 버튼을 누르면 실행되게하는 API입니다.
 성공하게 되면, 세션이 유지되는 동안 보내는 API의 req.user에 user의 정보가 담겨서 백엔드로 전달됩니다.
 
+> 요청을 보낼때 {withCredentials: true} 를 포함시켜야 합니다.
+
+
 ### method
 `GET`
 
