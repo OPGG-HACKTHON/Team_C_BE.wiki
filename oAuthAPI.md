@@ -62,7 +62,7 @@ response.data.data.user에 유저 정보가 담아 프런트로 갑니다.
 {
     "success": true,
     "status": 201,
-    "data": { user: req.user }
+    "data": { "user": "req.user" }
 }
 ```
 
