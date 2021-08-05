@@ -10,7 +10,9 @@
 ## kakaoAuthenticate
 
 ### description
-특정 기간(매일) 해당 메소드를 호출하여 qwer.gg에서 순위 기록을 크롤링해서 업데이트 해줍니다. (cron으로 매일 스케줄링할 api)
+
+카카오 로그인 버튼을 누르면 실행되게하는 API입니다.
+성공하게 되면, 세션이 유지되는 동안 보내는 API의 req.user에 user의 정보가 담겨서 백엔드로 전달됩니다.
 
 ### method
 `GET`
