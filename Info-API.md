@@ -1,6 +1,6 @@
 `해당 문서 및 API는 장효택이 작성했으며 궁금하신 부분있으면 언제든 연락주세요!`
 
-[updateTeamRank](#updateTeamRank)
+[getMonthSchedule](#getMonthSchedule)
 
 ## 경기 일정, 순위, POG 순위 등 다양한 정보를 다루는 API Router입니다.
 
@@ -8,11 +8,11 @@
 
 `http://3.37.194.249/info`
 
-## updateTeamRank
+## 
 
-### description
+### getMonthSchedule
 
-특정 기간(매일) 해당 메소드를 호출하여 qwer.gg에서 순위 기록을 크롤링해서 업데이트 해줍니다. (cron으로 매일 스케줄링할 api)
+원하는 달의 경기 일정 및 결과 등의 정보를 확인하는 API
 
 ### Req
 
