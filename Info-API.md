@@ -1,6 +1,6 @@
 `해당 문서 및 API는 장효택이 작성했으며 궁금하신 부분있으면 언제든 연락주세요!`
 
-[1.getMonthSchedule](#1.getMonthSchedule)
+[getMonthSchedule](#getMonthSchedule)
 
 ## 경기 일정, 순위, POG 순위 등 다양한 정보를 다루는 API Router입니다.
 
@@ -8,7 +8,7 @@
 
 `http://3.37.194.249/info`
 
-## 1.getMonthSchedule
+## getMonthSchedule
 
 ### description
 
