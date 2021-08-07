@@ -5,7 +5,7 @@
 ## Passport.js 를 활용한 Oauth 인증 
 ### 유저 세션 생성에 이용되는 API들입니다.
 ## Base URL
-`???`
+`http://3.37.194.249/auth`
 
 ## kakaoAuthenticate
 
@@ -17,13 +17,19 @@
 > 이후 모든 요청을 보낼때 {withCredentials: true} 를 포함시켜야 합니다.
 
 
-### method
-`GET`
 
-### url
-`/auth/kakao`
+### Req
+
+- method
+
+- `GET`
+
+- url
+
+ - `/kakao`
 
 ### Res
+
 ```json
 {
     "success": true,
@@ -45,16 +51,16 @@ response.data.data.user에 유저 정보가 담아 프런트로 갑니다.
 > 요청을 보낼때 {withCredentials: true} 를 포함시켜야 합니다.
 
 
-### method
+### Req
+
+-method
+
 `GET`
 
-### url
-`/auth/getUser`
+- url
+`/getUser`
 
-### Req 
-```
- null
-```
+
 
 
 ### Res
