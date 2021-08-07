@@ -10,26 +10,28 @@
 ### 2. nickname 변경시 user table의 refreshedAt 에 Date.now() 찍힘. 
 ### 3. teamId 변경시 user table의 teamUpdatedAt 에 Date.now() 찍힘.
 
--닉네임 및 팀변경 주기 아직 미구현
+-08/07 팀변경 주기 추가
 
 ## Base URL
-`???`
+> http://3.37.194.249/userSetting
 
 ## updateNickname
 
 ### description
  신규 유저 닉네임 생성 및 닉네임 변경.
 
-### method
-`POST`
+### Req
 
-### url
-`/userSetting/nickname`
+- method
+  - `PUT`
 
-### Req 
-```
-req.body ={nickname: 'new_nickname'}
-```
+- url
+ -`/nickname`
+
+- body 
+  - | Field   | Type    | Description      |
+    | ------- | ------- | ---------------- |
+    | nickname| String | 변경하고자 하는 닉네임 |
 
 ### Res
 ```json
@@ -47,12 +49,12 @@ req.body ={nickname: 'new_nickname'}
  신규 유저 팀 선택 및 팀 변경.
 
 ### method
-`POST`
+- `PUT`
 
 ### url
-`/userSetting/nickname`
+`/teamId`
 
-### Req 
+### params
 ```
 req.body ={nickname: 'new_teamId'}
 ```
