@@ -22,11 +22,11 @@
 
 - method
 
-- `GET`
+  `GET`
 
 - url
 
- - `/kakao`
+  `/kakao`
 
 ### Res
 
@@ -53,12 +53,13 @@ response.data.data.user에 유저 정보가 담아 프런트로 갑니다.
 
 ### Req
 
--method
+- method
 
-`GET`
+  `GET`
 
 - url
-`/getUser`
+ 
+  `/getUser`
 
 
 
@@ -72,3 +73,17 @@ response.data.data.user에 유저 정보가 담아 프런트로 갑니다.
 }
 ```
 
+  - | Field          | Type    | Description        |
+    | -------------- | ------- | ------------------ |
+    | success        | boolean | 응답 성공 여부     |
+    | status         | number  | Status Code        |
+    | data           | List    | 유저 정보         |
+    | data.id  | int  | 유저 id (이걸로 식별안함)          |
+    | data.uid  | int  | 소셜 id (이걸로 식별        |
+    | data.provider      | text | 소셜 플랫폼( kakao or apple)        |
+    | data.email     | string  | 유저 이메일 (아직 사용계획 무)  |
+    | data.nickname     | string  | 유저 닉네임 |
+    | data.teamId | string  | 선호팀 id    |
+    | data.reportedCount | int  | 신고당한 횟수         |
+    | data.refreshedAt | date  | 닉네임 변경한 시간         |
+    | data.teamUpdatedAt | date  | 선호팀 변경한 시간         |
