@@ -79,7 +79,7 @@ response.data.data.user에 유저 정보가 담아 프런트로 갑니다.
     | status         | number  | Status Code        |
     | data           | List    | 유저 정보         |
     | data.id  | int  | 유저 id (이걸로 식별안함)          |
-    | data.uid  | int  | 소셜 id (이걸로 식별        |
+    | data.uid  | int  | 소셜 id (이걸로 식별)        |
     | data.provider      | text | 소셜 플랫폼( kakao or apple)        |
     | data.email     | string  | 유저 이메일 (아직 사용계획 무)  |
     | data.nickname     | string  | 유저 닉네임 |
