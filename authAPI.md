@@ -1,6 +1,7 @@
 `해당 문서 및 API는 이정표가 작성했으며 궁금하신 부분있으면 언제든 연락주세요!`
 
 [kakaoAuthenticate](#kakaoAuthenticate)
+
 [getUser](#getUser)
 ## Passport.js 를 활용한 Oauth 인증 
 ### 유저 세션 생성에 이용되는 API들입니다.
