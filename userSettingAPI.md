@@ -23,10 +23,12 @@
 ### Req
 
 - method
-  - `PUT`
+
+  `PUT`
 
 - url
- -`/nickname`
+
+   `/nickname`
 
 - body 
   - | Field   | Type    | Description      |
@@ -34,6 +36,8 @@
     | nickname| String | 변경하고자 하는 닉네임 |
 
 ### Res
+
+- success 
 ```json
 {
     "success": true,
@@ -47,6 +51,7 @@
 
 ### description
  신규 유저 팀 선택 및 팀 변경.
+팀 변경 주기 : 1달
 
 ### method
 - `PUT`
@@ -56,10 +61,13 @@
 
 ### params
 ```
-req.body ={nickname: 'new_teamId'}
+req.body ={teamId: 'new_teamId'}
 ```
 
 ### Res
+
+-success 
+
 ```json
 {
     "success": true,
@@ -67,3 +75,17 @@ req.body ={nickname: 'new_teamId'}
     "data": "선호팀 업데이트 성공."
 }
 ```
+
+-fail 
+
+`팀 변경한지 한달이 지나지 않았을 경우`
+
+```json
+{
+    "success": false,
+    "status": 400,
+    "msg": "M월 N일"  // M월 N일 = 유저의 직전 팀변경일 + 1달 후. 
+// 용례: ${response.data.msg}이후에 변경가능합니다.
+}
+```
+
