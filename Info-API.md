@@ -1,7 +1,9 @@
 `해당 문서 및 API는 장효택이 작성했으며 궁금하신 부분있으면 언제든 연락주세요!`
 
 [getMonthSchedule](#getMonthSchedule)
+
 [getTeamRank](#getTeamRank)
+
 [getPOGRank](#getPOGRank)
 
 ## 경기 일정, 순위, POG 순위 등 다양한 정보를 다루는 API Router입니다.
