@@ -53,21 +53,23 @@
  신규 유저 팀 선택 및 팀 변경.
 팀 변경 주기 : 1달
 
-### method
+### Req
+
+
 - `PUT`
 
 ### url
 `/teamId`
 
-### params
-```
-req.body ={teamId: 'new_teamId'}
-```
 
-### Res
 
--success 
+- body 
+  - | Field   | Type    | Description      |
+    | ------- | ------- | ---------------- |
+    | teamId| Integer | 변경하고자 하는 팀id |
 
+
+ 
 ```json
 {
     "success": true,
@@ -84,8 +86,9 @@ req.body ={teamId: 'new_teamId'}
 {
     "success": false,
     "status": 400,
-    "msg": "M월 N일"  // M월 N일 = 유저의 직전 팀변경일 + 1달 후. 
-// 용례: ${response.data.msg}이후에 변경가능합니다.
+    "msg": "M월 N일"  
 }
 ```
 
+// M월 N일 = 유저의 직전 팀변경일 + 1달 후. 
+// 용례: ${response.data.msg}이후에 변경가능합니다.
