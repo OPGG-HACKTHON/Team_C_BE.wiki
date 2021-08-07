@@ -70,6 +70,7 @@
 
 
  
+- success
 ```json
 {
     "success": true,
@@ -78,7 +79,7 @@
 }
 ```
 
--fail 
+- fail 
 
 `팀 변경한지 한달이 지나지 않았을 경우`
 
