@@ -9,9 +9,9 @@
 ## 유저정보 수정에 이용되는 API입니다.
 
 
-### nickname 변경시 user table의 refreshedAt 에 Date.now() 찍힘.
+##### nickname 변경시 user table의 refreshedAt 에 Date.now() 찍힘.
 
-### teamId 변경시 user table의 teamUpdatedAt 에 Date.now() 찍힘.
+##### teamId 변경시 user table의 teamUpdatedAt 에 Date.now() 찍힘.
 
 -08/07 팀변경 주기 추가
 
