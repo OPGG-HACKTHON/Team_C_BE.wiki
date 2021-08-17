@@ -91,7 +91,7 @@ res.header의 accesstoken과 refreshtoken의 jwt를 로컬에 저장하여 사�
 {
   "success": false,
   "status": 400,
-  "data": "missing id."
+  "msg": "missing id."
 }
 ```
 
@@ -175,7 +175,7 @@ res.header의 accesstoken과 refreshtoken의 jwt를 로컬에 저장하여 사�
 {
   "success": false,
   "status": 400,
-  "data": "missing requirements"
+  "msg": "missing requirements"
 }
 ```
 
@@ -237,7 +237,7 @@ res.header의 accesstoken과 refreshtoken의 jwt를 로컬에 저장하여 사�
 {
   "success": false,
   "status": 400,
-  "data": "failed to delete user"
+  "msg": "failed to delete user"
 }
 ```
 
