@@ -4,6 +4,9 @@
 
 1. [ 21.8.9 | getMonthSchedule field name 수정 ] : 기존 스네이크와 카멜 표기법이 섞인 필드를 제공하였는데, 모두 카멜 표기법으로 통일했습니다.
 2. [ 21.8.14 | getPOGRank ] : getPOGRank에서 rank 필드가 추가됐습니다.
+3. [ 21.8.18 | getPOGRank, getCurrentGame ] : Team info를 나타내는 부분을 TeamInfod와 동일하게 ID 필드를 추가했습니다.
+4. [ 21.8.20 | getCurrentGame 로직 수정 ] : 기존 -1 (경기 전), 0 (경기 중), 1 (경기 후) 3가지의 status를 제공했는데, 경기 후 30분 전과 후를 명확히 구분짓는 로직이 필요해서, 경기 업데이트 api의 status를 -1 (경기 전), 0 (경기 중), 1 (경기 후 30분 이전), 2 (경기 후 30분 이후) 4가지로 변경했습니다. 이에 따라 current 게임의 status 또한 4가지가 됐습니다.
+5. [ 21.8.20 | status code 변경 ] : 기존 get 방식의 성공 리스폰스의 status가 201에서 200으로 변경.
 
 ---
 
@@ -53,7 +56,7 @@
   ```json
   {
   	"success": true,
-  	"status": 201,
+  	"status": 200,
   	"data": [
   		{
   			"id": 73,
@@ -101,7 +104,7 @@
   {
   	"success": false,
   	"status": 500,
-  	"msg": "Internel Error"
+  	"msg": "internal Error"
   }
   ```
 
@@ -130,7 +133,7 @@
   ```json
   {
   	"success": true,
-  	"status": 201,
+  	"status": 200,
   	"data": [
   		{
   			"id": 3,
@@ -172,7 +175,7 @@
   {
   	"success": false,
   	"status": 500,
-  	"msg": "Internel Error"
+  	"msg": "internal Error"
   }
   ```
 
@@ -202,7 +205,7 @@ POG 순위를 확인하는 API
   ```json
   {
   	"success": true,
-  	"status": 201,
+  	"status": 200,
   	"data": [
   		{
   			"nickname": "BeryL",
@@ -210,7 +213,8 @@ POG 순위를 확인하는 API
   			"point": 200,
   			"team": {
   				"icon": "https://cdn.pandascore.co/images/team/image/128409/dwg_ki_alogo_square.png",
-  				"name": "DK"
+  				"name": "DK",
+  				"id": 1
   			},
   			"rank": 1
   		},
@@ -220,7 +224,8 @@ POG 순위를 확인하는 API
   			"point": 150,
   			"team": {
   				"icon": "https://cdn.pandascore.co/images/team/image/128218/fredit_brio_nlogo_square.png",
-  				"name": "BRO"
+  				"name": "BRO",
+  				"id": 2
   			},
   			"rank": 2
   		},
@@ -230,7 +235,8 @@ POG 순위를 확인하는 API
   			"point": 100,
   			"team": {
   				"icon": "https://cdn.pandascore.co/images/team/image/128409/dwg_ki_alogo_square.png",
-  				"name": "DK"
+  				"name": "DK",
+  				"id": 1
   			},
   			"rank": 3
   		},
@@ -240,7 +246,8 @@ POG 순위를 확인하는 API
   			"point": 100,
   			"team": {
   				"icon": "https://cdn.pandascore.co/images/team/image/128409/dwg_ki_alogo_square.png",
-  				"name": "DK"
+  				"name": "DK",
+  				"id": 1
   			},
   			"rank": 4
   		},
@@ -250,7 +257,8 @@ POG 순위를 확인하는 API
   			"point": 0,
   			"team": {
   				"icon": "https://opgg-hackathon.s3.ap-northeast-2.amazonaws.com/kt-01.png",
-  				"name": "KT"
+  				"name": "KT",
+  				"id": 10
   			},
   			"rank": 5
   		}
@@ -270,13 +278,14 @@ POG 순위를 확인하는 API
     | data.team      | object  | 선수의 소속 팀 Obj |
     | data.team.icon | string  | 팀 icon img url    |
     | data.team.name | string  | 팀 이름            |
+    | data.team.id   | number  | team table pk      |
 
 - fail
   ```json
   {
   	"success": false,
   	"status": 500,
-  	"msg": "Internel Error"
+  	"msg": "internal Error"
   }
   ```
 
@@ -306,7 +315,7 @@ POG 순위를 확인하는 API
   ```json
   {
   	"success": true,
-  	"status": 201,
+  	"status": 200,
   	"data": [
   		{
   			"id": 9,
@@ -346,7 +355,7 @@ POG 순위를 확인하는 API
   {
   	"success": false,
   	"status": 500,
-  	"msg": "Internel Error"
+  	"msg": "internal Error"
   }
   ```
 
@@ -373,20 +382,22 @@ POG 순위를 확인하는 API
   ```json
   {
   	"success": true,
-  	"status": 201,
+  	"status": 200,
   	"data": {
-  		"id": 83,
+  		"id": 85,
   		"aTeamScore": 0,
   		"bTeamScore": 0,
-  		"startTime": "2021-08-12T08:00:00.000Z",
+  		"startTime": "2021-08-13T08:00:00.000Z",
   		"status": -1,
   		"aTeam": {
-  			"name": "AF",
-  			"icon": "https://cdn.pandascore.co/images/team/image/120/afreeca_freecslogo_profile.png"
+  			"name": "GEN",
+  			"icon": "https://cdn.pandascore.co/images/team/image/2882/geng-hooir6i9.png",
+  			"id": 8
   		},
   		"bTeam": {
-  			"name": "HLE",
-  			"icon": "https://cdn.pandascore.co/images/team/image/2883/hanwha-life-esports-1s04vbu0.png"
+  			"name": "BRO",
+  			"icon": "https://cdn.pandascore.co/images/team/image/128218/fredit_brio_nlogo_square.png",
+  			"id": 2
   		}
   	}
   }
@@ -397,7 +408,7 @@ POG 순위를 확인하는 API
   ```json
   {
   	"success": true,
-  	"status": 201,
+  	"status": 200,
   	"data": null
   }
   ```
@@ -413,14 +424,16 @@ POG 순위를 확인하는 API
     | data.status     | number  | 해당 경기의 상태 ex) -1 : 경기 전, 0 : 경기 중, 1 : 경기 끝 |
     | data.aTeam.name | string  | A팀 이름                                                    |
     | data.aTeam.icon | string  | A팀 icon url                                                |
+    | data.aTeam.id   | number  | team table pk                                               |
     | data.bTeam.name | string  | B팀 이름                                                    |
     | data.bTeam.icon | string  | B팀 icon url                                                |
+    | data.bTeam.id   | number  | team table pk                                               |
 
 - fail
   ```json
   {
   	"success": false,
   	"status": 500,
-  	"msg": "Internel Error"
+  	"msg": "internal Error"
   }
   ```
