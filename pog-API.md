@@ -282,12 +282,3 @@ POG 투표 API
   	"msg": "Internel Error"
   }
   ```
-
-- fail - uid error
-  ```json
-  {
-  	"success": false,
-  	"status": 500,
-  	"msg": "uid에 해당하는 id가 존재하지 않습니다."
-  }
-  ```
