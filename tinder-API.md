@@ -635,7 +635,7 @@ History 페이지에서 명예의 전당 정보 받기
 
 ### description
 
-유저가 작성한 틴더 개수 가져오기
+유저가 작성한 틴더 개수 및 리액션 개수 가져오기
 
 ### Req
 
@@ -662,7 +662,7 @@ History 페이지에서 명예의 전당 정보 받기
 {
   "success": true,
   "status": 200,
-  "data": int
+  "data": {tinders: 50, count: 50}
 }
 ```
 
@@ -670,57 +670,9 @@ History 페이지에서 명예의 전당 정보 받기
   | ------- | ------- | --------------------------- |
   | success | boolean | 응답 성공 여부              |
   | status  | number  | Status Code                 |
-  | data    | int     | 유저가 작성한 전체틴더 개수 |
+  | data.tinders   | int     | 유저가 작성한 전체틴더 개수 |
+  | data.count  | int     | 유저가 받은 전체 공감 개수|
 
-- fail
-  ```json
-  {
-    "success": false,
-    "status": 500,
-    "msg": "internal Error"
-  }
-  ```
-
-## getTotalLike
-
-### description
-
-유저가 받은 총 like + superlike 가져오기
-
-### Req
-
-- method
-
-  `GET`
-
-- url
-
-  `/totalLike`
-
-- header
-
-  | Method       | parameter | Description          | Required |
-  | ------------ | --------- | -------------------- | :------: |
-  | accesstoken  | {{token}} | accesstoken(1hr)     |    O     |
-  | refreshtoken | {{token}} | refreshtoken(30days) |    O     |
-
-### Res
-
-- success
-
-```json
-{
-  "success": true,
-  "status": 200,
-  "data": int
-}
-```
-
-- | Field   | Type    | Description                          |
-  | ------- | ------- | ------------------------------------ |
-  | success | boolean | 응답 성공 여부                       |
-  | status  | number  | Status Code                          |
-  | data    | int     | 유저가 받은 총 like + superlike 개수 |
 
 - fail
   ```json
