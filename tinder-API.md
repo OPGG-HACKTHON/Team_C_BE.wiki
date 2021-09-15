@@ -14,7 +14,6 @@
 
 [getTotalTinder](#getTotalTinder)
 
-[getTotalLike](#getTotalLike)
 
 `아래 getTinder API는 장효택이 작성했으며 궁금하신 부분있으면 언제든 연락주세요!`
 
